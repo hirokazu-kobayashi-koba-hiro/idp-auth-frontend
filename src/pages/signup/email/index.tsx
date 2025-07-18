@@ -29,7 +29,7 @@ export default function EmailVerificationPage() {
 
   const handleReSend = async () => {
     const response = await fetch(
-      `${backendUrl}/${tenantId}/api/v1/authorizations/${id}/email-verification/challenge`,
+      `${backendUrl}/${tenantId}/v1/authorizations/${id}/email-verification/challenge`,
       {
         method: "POST",
         credentials: "include",
@@ -42,7 +42,7 @@ export default function EmailVerificationPage() {
 
   const handleNext = async () => {
     const response = await fetch(
-      `${backendUrl}/${tenantId}/api/v1/authorizations/${id}/email-verification/verify`,
+      `${backendUrl}/${tenantId}/v1/authorizations/${id}/email-verification/verify`,
       {
         method: "POST",
         credentials: "include",

@@ -41,7 +41,7 @@ export default function SignUpPage() {
     queryFn: async () => {
       if (!router.isReady || Object.keys(router.query).length === 0) return;
       const response = await fetch(
-        `${backendUrl}/${tenantId}/api/v1/authorizations/${id}/view-data`,
+        `${backendUrl}/${tenantId}/v1/authorizations/${id}/view-data`,
         { credentials: "include" },
       );
       if (!response.ok) throw new Error(response.status.toString());
@@ -65,7 +65,7 @@ export default function SignUpPage() {
     if (!validate()) return;
 
     const response = await fetch(
-      `${backendUrl}/${tenantId}/api/v1/authorizations/${id}/signup`,
+      `${backendUrl}/${tenantId}/v1/authorizations/${id}/signup`,
       {
         method: "POST",
         credentials: "include",
@@ -84,7 +84,7 @@ export default function SignUpPage() {
     setUserId(body.id);
 
     const sendingEmailResponse = await fetch(
-      `${backendUrl}/${tenantId}/api/v1/authorizations/${id}/email-verification/challenge`,
+      `${backendUrl}/${tenantId}/v1/authorizations/${id}/email-verification/challenge`,
       {
         method: "POST",
         credentials: "include",

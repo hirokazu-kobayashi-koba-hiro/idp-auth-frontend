@@ -29,7 +29,7 @@ export default function Authorize() {
       if (!router.isReady || Object.keys(router.query).length === 0) return; // Ensure query params exist
       const { id, tenant_id: tenantId } = router.query;
       const response = await fetch(
-        `${backendUrl}/${tenantId}/api/v1/authorizations/${id}/view-data`,
+        `${backendUrl}/${tenantId}/v1/authorizations/${id}/view-data`,
         {
           credentials: "include",
         },
@@ -44,7 +44,7 @@ export default function Authorize() {
 
   const handleCancel = async () => {
     const response = await fetch(
-      `${backendUrl}/${tenantId}/api/v1/authorizations/${id}/deny`,
+      `${backendUrl}/${tenantId}/v1/authorizations/${id}/deny`,
       {
         method: "POST",
         credentials: "include",
@@ -62,7 +62,7 @@ export default function Authorize() {
 
   const handleApprove = async () => {
     const response = await fetch(
-      `${backendUrl}/${tenantId}/api/v1/authorizations/${id}/authorize`,
+      `${backendUrl}/${tenantId}/v1/authorizations/${id}/authorize`,
       {
         method: "POST",
         credentials: "include",

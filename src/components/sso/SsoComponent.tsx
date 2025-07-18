@@ -39,7 +39,7 @@ export const SsoComponent = () => {
 
   const handleClick = async (idpId: string) => {
     const response = await fetch(
-      `${backendUrl}/${authSessionTenantId}/api/v1/authorizations/${authSessionId}/federations`,
+      `${backendUrl}/${authSessionTenantId}/v1/authorizations/${authSessionId}/federations`,
       {
         method: "POST",
         credentials: "include",
